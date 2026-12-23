@@ -1,0 +1,4 @@
+mac_config.h
+build/
+*.exe
+.vscode/
