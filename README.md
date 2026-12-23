@@ -17,6 +17,10 @@ I built this robot myself, using what I learned in the ING.ENIM Robotics Club, a
 
 ```mermaid
 flowchart LR
+    G[3S LiPo battery] --> H[12 V to 5 V converter]
+    H -- 5 V --> B
+    G -- motor power --> C
+    G -- motor power --> D
     A[PS4 controller] -- Bluetooth --> B[ESP32]
     B -- PWM --> C[BTS7960 driver 1]
     B -- PWM --> D[BTS7960 driver 2]
@@ -50,15 +54,19 @@ Every 10 ms the ESP32:
 - ESP32 board
 - Two BTS7960 motor drivers
 - 12 V DC motors, 300 rpm
+- 3S LiPo battery (11.1 V nominal, 12.6 V fully charged)
+- 12 V to 5 V converter that powers the ESP32 from the same battery
 - PS4 controller
 
 ## Wiring
 
-| ESP32 pin | Driver 1 (right) | Driver 2 (left) |
+| Driver pin | Driver 1 (right) | Driver 2 (left) |
 |---|---|---|
-| Enable | GPIO 13 | GPIO 16 |
+| Enable pins | 5 V | 5 V |
 | L_PWM | GPIO 25 | GPIO 32 |
 | R_PWM | GPIO 26 | GPIO 33 |
+
+The enable pins are wired directly to 5 V, so the drivers are always on and the ESP32 controls them only with PWM. The original sketch still declares GPIO 13 and 16 as enable pins, but they are not used.
 
 The ESP32 and both drivers must share the same ground.
 

@@ -11,9 +11,9 @@
 #error "Copy mac_config.example.h to mac_config.h and set your MAC address"
 #endif
 
-// Pins: EN, L_PWM, R_PWM. The left motors are mirrored, so they are inverted.
-Motor rightMotor(13, 25, 26, false);
-Motor leftMotor(16, 32, 33, true);
+// Pins: L_PWM, R_PWM. The left motors are mirrored, so they are inverted.
+Motor rightMotor(25, 26, false);
+Motor leftMotor(32, 33, true);
 
 const uint32_t CONTROL_PERIOD_MS = 10;   // update the motors 100 times per second
 const uint32_t PACKET_TIMEOUT_MS = 300;  // no gamepad data for this long = stop

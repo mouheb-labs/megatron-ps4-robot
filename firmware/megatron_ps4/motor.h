@@ -1,16 +1,15 @@
 // One BTS7960 driver: R_PWM turns the motors one way, L_PWM the other way.
+// The enable pins are wired to 5 V, so the driver is always on.
 #pragma once
 #include <Arduino.h>
 
 class Motor {
  public:
-  Motor(uint8_t enPin, uint8_t lPwmPin, uint8_t rPwmPin, bool inverted)
-      : _en(enPin), _lPwm(lPwmPin), _rPwm(rPwmPin), _inverted(inverted) {}
+  Motor(uint8_t lPwmPin, uint8_t rPwmPin, bool inverted)
+      : _lPwm(lPwmPin), _rPwm(rPwmPin), _inverted(inverted) {}
 
   void begin() {
-    pinMode(_en, OUTPUT);
-    drive(0);                  // PWM at zero before enabling the driver
-    digitalWrite(_en, HIGH);
+    drive(0);
   }
 
   // speed: -255 (full reverse) to +255 (full forward)
@@ -27,6 +26,6 @@ class Motor {
   }
 
  private:
-  uint8_t _en, _lPwm, _rPwm;
+  uint8_t _lPwm, _rPwm;
   bool _inverted;
 };
