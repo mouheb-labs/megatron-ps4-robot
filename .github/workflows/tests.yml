@@ -1,0 +1,11 @@
+name: tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  drive-logic:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: g++ -std=c++17 -Wall -Itests/mocks tests/test_drive.cpp -o test_drive
+      - run: ./test_drive
