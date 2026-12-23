@@ -2,13 +2,15 @@
 
 A four-wheel robot driven with a PS4 controller over Bluetooth. An ESP32 reads the controller and drives the motors through two BTS7960 H-bridge drivers.
 
+I built this robot myself, using what I learned in the ING.ENIM Robotics Club, and drove it in several competitions with the original code.
+
 ![Megatron with its PS4 controller](docs/images/megatron-with-controller.jpg)
 
 ## Project status
 
 | Version | Where | Status |
 |---|---|---|
-| Original | [`original/`](original/codettps4.ino) | First version of the robot code |
+| Original | [`original/`](original/codettps4.ino) | Tested on the robot and used in competitions |
 | Improved | [`firmware/megatron_ps4/`](firmware/megatron_ps4/) | Compiles for ESP32 and passes the PC tests. **Not yet tested on the robot.** |
 
 ## How it works
@@ -42,6 +44,13 @@ Every 10 ms the ESP32:
 | Cross + D-pad left / right | Reverse using only the right / left side |
 | R2 | Slow mode (about 70 %) |
 | L2 | Full speed |
+
+## Hardware
+
+- ESP32 board
+- Two BTS7960 motor drivers
+- 12 V DC motors, 300 rpm
+- PS4 controller
 
 ## Wiring
 
@@ -92,4 +101,4 @@ g++ -std=c++17 -Itests/mocks tests/test_drive.cpp -o test_drive
 
 - [PS4Controller](https://github.com/pablomarquez76/PS4_Controller_Host) library by Juan Pablo Marquez
 - [BTS7960](https://github.com/luisllamasbinaburo/Arduino-BTS7960) library by Luis Llamas, used by the original version
-- The improved version, the tests and this README were made with the help of an AI assistant (Claude), starting from my original code.
+- I designed, built and programmed the original robot. The improved version, the tests and this README were made with the help of an AI assistant (Claude), starting from my code.
